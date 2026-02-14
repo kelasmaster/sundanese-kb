@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="su">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ᮊᮤᮘᮧᮑ᮪ ᮞᮥᮔ᮪ᮓ | Sundanese Keyboard for Elders</title>
+  <meta name="description" content="ᮊᮤᮘᮧᮑ᮪ ᮞᮥᮔ᮪ᮓ pikeun kolot – Gampang dipaké, ukuran gede, tiasa offline">
+  <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Sundanese%20Keyboard%22%2C%22short_name%22%3A%22ᮞᮥᮔ᮪ᮓ%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iIzFlM2E4YSIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9Ik5vdG8gU2FucyBTdW5kYW5lc2UiIGZvbnQtc2l6ZT0iNDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuGApiBzdTwvdGV4dD48L3N2Zz4%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sundanese:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --key-size: 68px;
+      --key-gap: 8px;
+      --primary: #1e3a8a;
+      --primary-dark: #1e40af;
+      --secondary: #047857;
+      --danger: #dc2626;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --gray: #64748b;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      color: var(--dark);
+      padding: 12px;
+      max-width: 100%;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 16px 0 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+      font-family: 'Noto Sans Sundanese', 'Inter', sans-serif;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .subtitle {
+      font-size: 18px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .mode-toggle {
+      display: flex;
+      background: white;
+      border-radius: 20px;
+      padding: 6px;
+      margin: 16px 0 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border: none;
+      background: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 16px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
+    }
+    .mode-btn.latin { color: var(--primary); }
+    .mode-btn.aksara { 
+      color: #047857; 
+      font-family: 'Noto Sans Sundanese', 'Inter', sans-serif;
+      font-size: 24px;
+    }
+    #output {
+      width: 100%;
+      min-height: 100px;
+      padding: 20px;
+      background: white;
+      border-radius: 20px;
+      font-family: 'Noto Sans Sundanese', 'Inter', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      border: 3px solid #cbd5e1;
+      margin-bottom: 20px;
+      text-align: center;
+      resize: none;
+      overflow-y: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    #output.latin-mode {
+      font-family: 'Inter', sans-serif;
+      font-size: 32px;
+    }
+    .transliteration {
+      background: #dbeafe;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      min-height: 36px;
+    }
+    .keyboard {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--key-gap);
+      background: white;
+      padding: 16px;
+      border-radius: 28px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .key {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Noto Sans Sundanese', 'Inter', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: all 0.1s;
+    }
+    .key:active {
+      transform: scale(0.94);
+      background: #cbd5e1;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .key.latin-mode {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+    }
+    .key-wide {
+      grid-column: span 2;
+      font-size: 26px;
+    }
+    .key-space {
+      grid-column: span 4;
+      background: #94a3b8;
+      color: white;
+    }
+    .key-backspace {
+      grid-column: span 2;
+      background: var(--danger);
+      color: white;
+      font-size: 24px;
+    }
+    .key-clear {
+      grid-column: span 2;
+      background: #f97316;
+      color: white;
+    }
+    .instructions {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .instructions h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .instructions ul {
+      padding-left: 24px;
+      margin-top: 8px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .instructions li {
+      margin-bottom: 8px;
+    }
+    .install-banner {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      margin: 24px 0 16px;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .install-steps {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .install-step {
+      background: rgba(255,255,255,0.2);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 16px;
+      color: var(--gray);
+      font-size: 16px;
+    }
+    @media (min-height: 800px) {
+      body { padding: 24px; }
+      .keyboard { border-radius: 32px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ᮊᮤᮘᮧᮑ᮪ ᮞᮥᮔ᮪ᮓ</h1>
+      <div class="subtitle">Keyboard for Elders • Offline • Large Keys</div>
+    </header>
+
+    <div class="mode-toggle">
+      <button class="mode-btn latin active" id="latin-btn">Latin (Daily)</button>
+      <button class="mode-btn aksara" id="aksara-btn">ᮃᮊ᮪ᮞᮛ (Traditional)</button>
+    </div>
+
+    <textarea id="output" class="latin-mode" placeholder="ᮒᮥᮜᮤᮞ᮪ ᮘᮤᮙᮒ᮪ᮓᮤᮔ᮪..."></textarea>
+    
+    <div class="transliteration" id="transliteration">eu – house</div>
+
+    <div class="keyboard" id="keyboard">
+      <!-- Latin Mode Keys (default) -->
+      <button class="key latin-mode" data-char="q">q</button>
+      <button class="key latin-mode" data-char="w">w</button>
+      <button class="key latin-mode" data-char="e">e</button>
+      <button class="key latin-mode" data-char="r">r</button>
+      <button class="key latin-mode" data-char="t">t</button>
+      <button class="key latin-mode" data-char="y">y</button>
+      
+      <button class="key latin-mode" data-char="u">u</button>
+      <button class="key latin-mode" data-char="i">i</button>
+      <button class="key latin-mode" data-char="o">o</button>
+      <button class="key latin-mode" data-char="p">p</button>
+      <button class="key latin-mode" data-char="é">é</button>
+      <button class="key latin-mode" data-char="è">è</button>
+      
+      <button class="key latin-mode" data-char="a">a</button>
+      <button class="key latin-mode" data-char="s">s</button>
+      <button class="key latin-mode" data-char="d">d</button>
+      <button class="key latin-mode" data-char="f">f</button>
+      <button class="key latin-mode" data-char="g">g</button>
+      <button class="key latin-mode" data-char="h">h</button>
+      
+      <button class="key latin-mode" data-char="j">j</button>
+      <button class="key latin-mode" data-char="k">k</button>
+      <button class="key latin-mode" data-char="l">l</button>
+      <button class="key latin-mode" data-char="ṅ">ṅ</button>
+      <button class="key latin-mode" data-char="ï">ï</button>
+      <button class="key latin-mode" data-char="'">'</button>
+      
+      <button class="key key-backspace">⌫</button>
+      <button class="key latin-mode" data-char="z">z</button>
+      <button class="key latin-mode" data-char="x">x</button>
+      <button class="key latin-mode" data-char="c">c</button>
+      <button class="key latin-mode" data-char="v">v</button>
+      <button class="key latin-mode" data-char="b">b</button>
+      
+      <button class="key latin-mode" data-char="n">n</button>
+      <button class="key latin-mode" data-char="m">m</button>
+      <button class="key latin-mode" data-char=",">,</button>
+      <button class="key latin-mode" data-char=".">.</button>
+      <button class="key latin-mode" data-char="?">?</button>
+      <button class="key latin-mode" data-char="!">!</button>
+      
+      <button class="key key-clear">Clear</button>
+      <button class="key key-space" data-char=" ">ᮎᮤᮝᮞ᮪ / Space</button>
+      <button class="key key-wide" id="toggle-script">ᮃᮊ᮪ᮞᮛ ↔ Latin</button>
+    </div>
+
+    <div class="install-banner">
+      📲 Install for Offline Use (No Internet Needed!)
+      <div class="install-steps">
+        <div class="install-step">1</div>
+        <div class="install-step">2</div>
+        <div class="install-step">3</div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <h2>ℹ️ How to Use</h2>
+      <ul>
+        <li><strong>Tap large keys</strong> to type – no typing skill needed</li>
+        <li><strong>Toggle script</strong> with bottom button to switch between Latin and Aksara Sunda</li>
+        <li><strong>Real-time translation</strong> shows meaning below the text box</li>
+        <li><strong>Works offline</strong> after first visit – perfect for villages with poor signal</li>
+        <li><strong>To install:</strong> Open in Chrome → Tap <strong>⋮ (menu)</strong> → <strong>"Install app"</strong></li>
+      </ul>
+    </div>
+
+    <footer>
+      Made with ❤️ for Sundanese elders • Works offline • No data collection
+    </footer>
+  </div>
+
+  <script>
+    // Simple Sundanese dictionary for elders (common words)
+    const sundaneseDict = {
+      'ᮄᮥ': 'eu (house)', 'ᮛᮥᮙᮠ': 'rumah (house)', 'ᮎᮤᮁ': 'cai (water)', 
+      'ᮘᮥᮙᮤ': 'bumi (earth)', 'ᮙᮥᮏᮤ': 'mují (praise)', 'ᮞᮥᮔ᮪ᮓ': 'Sunda (Sundanese)',
+      'ᮊᮥᮜᮤᮔ᮪': 'kulit (skin)', 'ᮘᮨᮙᮨᮛ': 'bemer (gold)', 'ᮒᮥᮜᮤᮞ᮪': 'tulís (write)',
+      'ᮘᮤᮙᮒ᮪ᮓᮤᮔ᮪': 'bimbitan (message)', 'ᮊᮥᮙᮥᮍ': 'kumaha (how)', 'ᮞᮨᮁ': 'saha (who)',
+      'ᮔᮥᮙᮥᮍ': 'numut (follow)', 'ᮊᮥᮜᮤᮔ᮪': 'kulit (skin)', 'ᮘᮥᮙᮤ': 'bumi (earth)',
+      'a': 'a (vowel)', 'i': 'i (vowel)', 'u': 'u (vowel)', 'e': 'e (vowel)', 
+      'é': 'é (like "ay" in "say")', 'o': 'o (vowel)', 'eu': 'eu (house)',
+      'ng': 'ng (nasal sound)', 'ny': 'ny (like "canyon")', 'ï': 'ï (separate i sound)'
+    };
+
+    // Aksara Sunda consonant+vowel combinations (simplified for elders)
+    const aksaraMap = {
+      'ka': 'ᮊ', 'kaa': 'ᮋ', 'ki': 'ᮍ', 'ku': 'ᮎ', 'ke': 'ᮏ', 'ko': 'ᮐ',
+      'ga': 'ᮓ', 'nga': 'ᮌ', 'ca': 'ᮙ', 'nya': '᮪ᮙ', 'da': 'ᮉ', 'na': 'ᮔ',
+      'pa': 'ᮕ', 'ba': 'ᮘ', 'ma': 'ᮙ', 'ta': 'ᮒ', 'sa': 'ᮞ', 'wa': 'ᮝ',
+      'la': 'ᮜ', 'ya': 'ᮚ', 'ra': 'ᮛ', 'ja': 'ᮏ', 'va': 'ᮕ', 'ha': 'ᮠ',
+      'a': 'ᮃ', 'i': 'ᮄ', 'u': 'ᮅ', 'e': 'ᮆ', 'o': 'ᮇ', 'é': 'ᮈ', 'eu': 'ᮉ'
+    };
+
+    let isAksaraMode = false;
+    const output = document.getElementById('output');
+    const transliteration = document.getElementById('transliteration');
+    const latinBtn = document.getElementById('latin-btn');
+    const aksaraBtn = document.getElementById('aksara-btn');
+    const toggleScriptBtn = document.getElementById('toggle-script');
+    const keys = document.querySelectorAll('.key');
+    const backspaceBtn = document.querySelector('.key-backspace');
+    const clearBtn = document.querySelector('.key-clear');
+
+    // Toggle script mode
+    function setMode(aksara) {
+      isAksaraMode = aksara;
+      output.classList.toggle('latin-mode', !aksara);
+      latinBtn.classList.toggle('active', !aksara);
+      aksaraBtn.classList.toggle('active', aksara);
+      
+      // Update key labels dynamically
+      document.querySelectorAll('.key.latin-mode').forEach(key => {
+        const char = key.dataset.char;
+        if (char && !key.classList.contains('key-wide') && !key.classList.contains('key-space')) {
+          if (aksara) {
+            // Simplified mapping for demo (real app would use full transliteration engine)
+            const aksaraChar = {
+              'a':'ᮃ','i':'ᮄ','u':'ᮅ','e':'ᮆ','o':'ᮇ','é':'ᮈ','è':'ᮉ',
+              'k':'ᮊ','g':'ᮓ','c':'ᮙ','j':'ᮏ','d':'ᮉ','t':'ᮒ','n':'ᮔ',
+              'p':'ᮕ','b':'ᮘ','m':'ᮙ','s':'ᮞ','w':'ᮝ','l':'ᮜ','y':'ᮚ','r':'ᮛ','h':'ᮠ'
+            }[char] || char;
+            key.textContent = aksaraChar;
+            key.style.fontFamily = "'Noto Sans Sundanese', 'Inter', sans-serif";
+            key.style.fontSize = '36px';
+          } else {
+            key.textContent = char || key.textContent;
+            key.style.fontFamily = "'Inter', sans-serif";
+            key.style.fontSize = '28px';
+          }
+        }
+      });
+      
+      // Update space key label
+      document.querySelector('.key-space').textContent = aksara ? 'ᮎᮤᮝᮞ᮪ / Space' : 'Space';
+      
+      // Update toggle button text
+      toggleScriptBtn.textContent = aksara ? 'Latin ↔ ᮃᮊ᮪ᮞᮛ' : 'ᮃᮊ᮪ᮞᮛ ↔ Latin';
+    }
+
+    // Handle key press
+    function handleKey(char) {
+      const start = output.selectionStart;
+      const end = output.selectionEnd;
+      const before = output.value.substring(0, start);
+      const after = output.value.substring(end);
+      
+      // Special handling for virama (᮪) in Aksara mode
+      if (isAksaraMode && char === 'virama') {
+        output.value = before + '᮪' + after;
+      } else {
+        output.value = before + char + after;
+      }
+      
+      // Move cursor forward
+      output.selectionStart = output.selectionEnd = start + char.length;
+      output.focus();
+      
+      // Update transliteration (simplified)
+      updateTransliteration();
+    }
+
+    // Update transliteration hint
+    function updateTransliteration() {
+      const text = output.value.trim().toLowerCase();
+      if (!text) {
+        transliteration.textContent = isAksaraMode ? 'ᮒᮥᮜᮤᮞ᮪ ᮘᮤᮙᮒ᮪ᮓᮤᮔ᮪...' : 'Type Sundanese words...';
+        return;
+      }
+      
+      // Show last word's meaning
+      const words = text.split(/\s+/);
+      const lastWord = words[words.length - 1];
+      
+      if (sundaneseDict[lastWord]) {
+        transliteration.textContent = sundaneseDict[lastWord];
+      } else if (lastWord.length <= 3 && lastWord.match(/[a-zéèï]/)) {
+        // Show vowel/consonant hint
+        transliteration.textContent = `🔤 ${lastWord}`;
+      } else {
+        transliteration.textContent = '...';
+      }
+    }
+
+    // Event listeners
+    keys.forEach(key => {
+      if (!key.classList.contains('key-backspace') && 
+          !key.classList.contains('key-clear') &&
+          key !== toggleScriptBtn) {
+        key.addEventListener('click', () => {
+          if (key.dataset.char) {
+            handleKey(key.dataset.char);
+          }
+        });
+      }
+    });
+
+    backspaceBtn.addEventListener('click', () => {
+      const start = output.selectionStart;
+      const end = output.selectionEnd;
+      
+      if (start === end && start > 0) {
+        output.value = output.value.substring(0, start - 1) + output.value.substring(end);
+        output.selectionStart = output.selectionEnd = start - 1;
+      } else if (start < end) {
+        output.value = output.value.substring(0, start) + output.value.substring(end);
+        output.selectionStart = output.selectionEnd = start;
+      }
+      output.focus();
+      updateTransliteration();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      output.value = '';
+      output.focus();
+      updateTransliteration();
+    });
+
+    toggleScriptBtn.addEventListener('click', () => {
+      setMode(!isAksaraMode);
+    });
+
+    latinBtn.addEventListener('click', () => setMode(false));
+    aksaraBtn.addEventListener('click', () => setMode(true));
+
+    output.addEventListener('input', updateTransliteration);
+    output.addEventListener('click', () => output.focus());
+
+    // PWA install prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.querySelector('.install-banner').style.display = 'block';
+    });
+
+    // Auto-focus output on load
+    window.addEventListener('load', () => {
+      output.focus();
+      // Register service worker for offline use
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+          // Fallback: cache critical assets via localStorage
+          const font = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Sundanese:wght@700&family=Inter:wght@600;700&display=swap';
+          fetch(font).then(r => r.text()).then(css => localStorage.setItem('sunda-font', css));
+        });
+      }
+    });
+
+    // Prevent zoom on input focus (critical for elders)
+    document.addEventListener('touchstart', function(event) {
+      if (event.target.tagName === 'TEXTAREA') {
+        event.preventDefault();
+        event.target.focus();
+      }
+    }, { passive: false });
+  </script>
+  
+  <!-- Minimal Service Worker for Offline Use (save as sw.js in same folder) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register(URL.createObjectURL(new Blob([`
+        const CACHE = 'sunda-keyboard-v1';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(cache => 
+            cache.addAll(['/'])
+          ));
+        });
+        self.addEventListener('fetch', e => {
+          e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+        });
+      `], {type: 'application/javascript'}))).catch(console.error);
+    }
+  </script>
+</body>
+</html>
